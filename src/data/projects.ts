@@ -74,7 +74,7 @@ export const projects: Project[] = [
   },
   {
     id: 'choka-log',
-    name: { ja: '釣果ログ', en: 'Choka Log' },
+    name: { ja: '釣果ログ', en: 'Fleet Chart' },
     category: 'iOS',
     featured: true,
     status: 'active',
@@ -83,11 +83,17 @@ export const projects: Project[] = [
     hasDetailPage: false,
     description: {
       ja: '釣れた瞬間に1枚撮るだけ。魚種・場所・水深・潮・底質まで記録になる、船釣り・ボート釣りの釣果ログアプリ。船宿の釣果をもとにした釣況と、AI の振り返り・作戦も使えます。iPhone と Android に対応しています。',
-      en: "Photograph the moment you catch a fish. One shot becomes a complete record with species, location, depth, tide, and sea floor type. See what's biting from charter boats' catch reports, and review each trip with AI. For iPhone and Android (app is in Japanese).",
+      en: "Maps where boats gather off the US Atlantic, Gulf, and Pacific coasts, from satellite images, not shared pins. See Go or No-go, day by day, on your own wind and seas limits. Log a catch with one photo: species, estimated depth, tide, and water temp fill in for you. For iPhone and Android.",
     },
     appStoreUrl: 'https://apps.apple.com/us/app/id6808027589',
-    supportUrl: 'https://chokalog.margheritaworks.com/',
-    screenshots: ['/projects/choka-log-1.png'],
+    supportUrlByLang: {
+      ja: 'https://chokalog.margheritaworks.com/',
+      en: 'https://chokalog.margheritaworks.com/en/',
+    },
+    screenshotsByLang: {
+      ja: ['/projects/choka-log-1.png'],
+      en: ['/projects/choka-log-en-1.webp'],
+    },
   },
   {
     id: 'ensemble-stage',

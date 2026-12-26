@@ -26,6 +26,8 @@ export interface Project {
   chromeWebStoreUrl?: string;
   websiteUrl?: string;
   supportUrl?: string;
+  /** ja/en でサポートページの URL が違う場合はこちら（設定時は supportUrl より優先） */
+  supportUrlByLang?: LocalizedText;
   githubUrl?: string;
   documentationUrl?: string;
   featured?: boolean;
