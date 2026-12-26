@@ -7,7 +7,8 @@ export default function ProjectLinks({ project, primaryOnly = false }: { project
   const { lang, t, path } = useLang();
   const items: { label: string; href?: string; to?: string }[] = [];
 
-  if (project.appStoreUrl) items.push({ label: t.links.appStore, href: project.appStoreUrl });
+  const appStoreUrl = project.appStoreUrlByLang?.[lang] ?? project.appStoreUrl;
+  if (appStoreUrl) items.push({ label: t.links.appStore, href: appStoreUrl });
   if (project.websiteUrl) items.push({ label: t.links.website, href: project.websiteUrl });
   if (project.chromeWebStoreUrl) items.push({ label: t.links.chromeWebStore, href: project.chromeWebStoreUrl });
   if (project.hasDetailPage) items.push({ label: t.links.detail, to: path('projects/' + project.id) });

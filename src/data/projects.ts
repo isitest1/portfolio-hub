@@ -86,6 +86,7 @@ export const projects: Project[] = [
       en: "Maps where boats gather off the US Atlantic, Gulf, and Pacific coasts, from satellite images, not shared pins. See Go or No-go, day by day, on your own wind and seas limits. Log a catch with one photo: species, estimated depth, tide, and water temp fill in for you. For iPhone and Android.",
     },
     appStoreUrl: 'https://apps.apple.com/us/app/id6808027589',
+    appStoreUrlByLang: { ja: 'https://apps.apple.com/jp/app/id6808027589' },
     supportUrlByLang: {
       ja: 'https://chokalog.margheritaworks.com/',
       en: 'https://chokalog.margheritaworks.com/en/',
