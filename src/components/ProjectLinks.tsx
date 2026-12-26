@@ -4,10 +4,11 @@ import { useLang } from '../i18n/LanguageProvider';
 
 /** 存在するリンクだけを優先順位どおりに描画する */
 export default function ProjectLinks({ project, primaryOnly = false }: { project: Project; primaryOnly?: boolean }) {
-  const { t, path } = useLang();
+  const { t, path, lang } = useLang();
   const items: { label: string; href?: string; to?: string }[] = [];
 
-  if (project.appStoreUrl) items.push({ label: t.links.appStore, href: project.appStoreUrl });
+  const appStoreUrl = project.appStoreUrlByLang?.[lang] ?? project.appStoreUrl;
+  if (appStoreUrl) items.push({ label: t.links.appStore, href: appStoreUrl });
   if (project.websiteUrl) items.push({ label: t.links.website, href: project.websiteUrl });
   if (project.chromeWebStoreUrl) items.push({ label: t.links.chromeWebStore, href: project.chromeWebStoreUrl });
   if (project.hasDetailPage) items.push({ label: t.links.detail, to: path('projects/' + project.id) });

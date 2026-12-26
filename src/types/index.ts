@@ -23,6 +23,8 @@ export interface Project {
   screenshotsByLang?: { ja: string[]; en: string[] };
   /** 実在する URL のみ設定する。不明な場合はキー自体を書かない */
   appStoreUrl?: string;
+  /** 言語ごとに App Store の国を変えるときだけ書く（無い言語は appStoreUrl を使う） */
+  appStoreUrlByLang?: Partial<Record<Lang, string>>;
   chromeWebStoreUrl?: string;
   websiteUrl?: string;
   supportUrl?: string;

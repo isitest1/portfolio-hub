@@ -86,6 +86,7 @@ export const projects: Project[] = [
       en: "Photograph the moment you catch a fish. One shot becomes a complete record with species, location, depth, tide, and sea floor type. See what's biting from charter boats' catch reports, and review each trip with AI. For iPhone and Android (app is in Japanese).",
     },
     appStoreUrl: 'https://apps.apple.com/us/app/id6808027589',
+    appStoreUrlByLang: { ja: 'https://apps.apple.com/jp/app/id6808027589' },
     supportUrl: 'https://chokalog.margheritaworks.com/',
     screenshots: ['/projects/choka-log-1.png'],
   },
