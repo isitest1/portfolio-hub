@@ -82,7 +82,7 @@ export const projects: Project[] = [
     platforms: ['iPhone', 'Android'],
     hasDetailPage: false,
     description: {
-      ja: '釣れた瞬間に1枚撮るだけ。魚種・場所・水深・潮・底質まで記録になる、船釣り・ボート釣りの釣果ログアプリ。船宿の釣果をもとにした釣況と、AI の振り返り・作戦も使えます。iPhone と Android に対応しています。',
+      ja: '釣れた瞬間に1枚撮るだけ。魚種・場所・水深・潮・底質まで記録になる、船釣り・ボート釣りの釣果ログアプリ。衛星画像に船が繰り返し写った場所の「船団マップ」、船宿の釣果をもとにした釣況、AI の振り返り・作戦も使えます。iPhone と Android に対応しています。',
       en: "Maps where boats gather off the US Atlantic, Gulf, and Pacific coasts, from satellite images, not shared pins. See Go or No-go, day by day, on your own wind and seas limits. Log a catch with one photo: species, estimated depth, tide, and water temp fill in for you. For iPhone and Android.",
     },
     appStoreUrl: 'https://apps.apple.com/us/app/id6808027589',
