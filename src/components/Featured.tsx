@@ -19,7 +19,7 @@ export default function Featured() {
           <article key={p.id} className="fcard">
             <Shot project={p} lang={lang} alt={p.name[lang]} height={300} />
             <div className="fcard__body">
-              <span className="fcard__cat">{p.category}</span>
+              <span className="fcard__cat">{p.categoryLabel?.[lang] ?? p.category}</span>
               <h3 className="fcard__name">
                 {p.hasDetailPage ? <Link to={path('projects/' + p.id)}>{p.name[lang]}</Link> : p.name[lang]}
               </h3>

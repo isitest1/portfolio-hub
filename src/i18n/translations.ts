@@ -12,6 +12,7 @@ export interface UI {
   updated: string;
   links: {
     appStore: string;
+    googlePlay: string;
     chromeWebStore: string;
     website: string;
     support: string;
@@ -53,6 +54,7 @@ export const ui: Record<Lang, UI> = {
     updated: '最終更新 2026.10',
     links: {
       appStore: 'App Store',
+      googlePlay: 'Google Play',
       chromeWebStore: 'Chrome ウェブストア',
       website: 'Website',
       support: 'サポート',
@@ -92,6 +94,7 @@ export const ui: Record<Lang, UI> = {
     updated: 'Updated 2026.10',
     links: {
       appStore: 'App Store',
+      googlePlay: 'Google Play',
       chromeWebStore: 'Chrome Web Store',
       website: 'Website',
       support: 'Support',

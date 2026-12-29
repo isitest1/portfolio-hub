@@ -11,6 +11,8 @@ export interface Project {
   /** 英語名が別途存在しない製品は、ja/en に同じ文字列を入れる（製品名を勝手に翻訳しない） */
   name: LocalizedText;
   category: Category;
+  /** カードの上の小さい字を category と変えるときだけ書く */
+  categoryLabel?: LocalizedText;
   description: LocalizedText;
   longDescription?: LocalizedText;
   features?: LocalizedText[];
@@ -25,11 +27,15 @@ export interface Project {
   appStoreUrl?: string;
   /** 言語ごとに App Store の国を変えるときだけ書く（無い言語は appStoreUrl を使う） */
   appStoreUrlByLang?: Partial<Record<Lang, string>>;
+  /** Google Play の行き先（言語ごと） */
+  googlePlayUrlByLang?: LocalizedText;
   chromeWebStoreUrl?: string;
   websiteUrl?: string;
   supportUrl?: string;
-  /** ja/en でサポートページの URL が違う場合はこちら（設定時は supportUrl より優先） */
-  supportUrlByLang?: LocalizedText;
+  /** 言語ごとにサポートサイトの行き先を変えるときだけ書く（無い言語は supportUrl を使う） */
+  supportUrlByLang?: Partial<Record<Lang, string>>;
+  /** サポートサイトのリンクの文字を変えるときだけ書く（無ければ「サポート」「Support」） */
+  supportLabel?: LocalizedText;
   githubUrl?: string;
   documentationUrl?: string;
   featured?: boolean;

@@ -76,6 +76,7 @@ export const projects: Project[] = [
     id: 'choka-log',
     name: { ja: '釣果ログ', en: 'Fleet Chart' },
     category: 'iOS',
+    categoryLabel: { ja: 'iPhone・Android', en: 'iPhone · Android' },
     featured: true,
     status: 'active',
     technologies: ['Swift', 'SwiftUI', 'SwiftData', 'Cloudflare Workers'],
@@ -87,10 +88,13 @@ export const projects: Project[] = [
     },
     appStoreUrl: 'https://apps.apple.com/us/app/id6808027589',
     appStoreUrlByLang: { ja: 'https://apps.apple.com/jp/app/id6808027589' },
-    supportUrlByLang: {
-      ja: 'https://chokalog.margheritaworks.com/',
-      en: 'https://chokalog.margheritaworks.com/en/',
+    googlePlayUrlByLang: {
+      ja: 'https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog',
+      en: 'https://play.google.com/store/apps/details?id=com.margheritaworks.chokalog&hl=en',
     },
+    supportUrl: 'https://chokalog.margheritaworks.com/',
+    supportUrlByLang: { en: 'https://chokalog.margheritaworks.com/en/' },
+    supportLabel: { ja: '釣果ログ（船釣り・ボート釣りのアプリ）', en: 'Fleet Chart (boat fishing app)' },
     screenshotsByLang: {
       ja: ['/projects/choka-log-1.png'],
       en: ['/projects/choka-log-en-1.webp'],
