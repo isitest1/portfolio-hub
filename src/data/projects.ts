@@ -88,6 +88,8 @@ export const projects: Project[] = [
     appStoreUrl: 'https://apps.apple.com/us/app/id6808027589',
     appStoreUrlByLang: { ja: 'https://apps.apple.com/jp/app/id6808027589' },
     supportUrl: 'https://chokalog.margheritaworks.com/',
+    supportUrlByLang: { en: 'https://chokalog.margheritaworks.com/en/' },
+    supportLabel: { ja: '釣果ログ（船釣り・ボート釣りのアプリ）', en: 'Fleet Chart (boat fishing app)' },
     screenshots: ['/projects/choka-log-1.png'],
   },
   {

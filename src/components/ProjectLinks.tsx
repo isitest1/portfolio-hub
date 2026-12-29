@@ -12,7 +12,9 @@ export default function ProjectLinks({ project, primaryOnly = false }: { project
   if (project.websiteUrl) items.push({ label: t.links.website, href: project.websiteUrl });
   if (project.chromeWebStoreUrl) items.push({ label: t.links.chromeWebStore, href: project.chromeWebStoreUrl });
   if (project.hasDetailPage) items.push({ label: t.links.detail, to: path('projects/' + project.id) });
-  if (project.supportUrl) items.push({ label: t.links.support, href: project.supportUrl });
+  const supportLabel = project.supportLabel?.[lang] ?? t.links.support;
+  const supportUrl = project.supportUrlByLang?.[lang] ?? project.supportUrl;
+  if (supportUrl) items.push({ label: supportLabel, href: supportUrl });
   if (project.githubUrl) items.push({ label: t.links.github, href: project.githubUrl });
   if (project.documentationUrl) items.push({ label: t.links.docs, href: project.documentationUrl });
 
@@ -22,8 +24,8 @@ export default function ProjectLinks({ project, primaryOnly = false }: { project
   let list = items;
   if (primaryOnly) {
     const findByLabel = (label: string) => items.find((i) => i.label === label);
-    const primary = items.find((i) => i.label !== t.links.support) ?? items[0];
-    const extras = [findByLabel(t.links.chromeWebStore), findByLabel(t.links.support)].filter(
+    const primary = items.find((i) => i.label !== supportLabel) ?? items[0];
+    const extras = [findByLabel(t.links.chromeWebStore), findByLabel(supportLabel)].filter(
       (i): i is { label: string; href?: string; to?: string } => !!i && i !== primary
     );
     list = [primary, ...extras];

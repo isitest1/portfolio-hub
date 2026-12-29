@@ -28,6 +28,10 @@ export interface Project {
   chromeWebStoreUrl?: string;
   websiteUrl?: string;
   supportUrl?: string;
+  /** 言語ごとにサポートサイトの行き先を変えるときだけ書く（無い言語は supportUrl を使う） */
+  supportUrlByLang?: Partial<Record<Lang, string>>;
+  /** サポートサイトのリンクの文字を変えるときだけ書く（無ければ「サポート」「Support」） */
+  supportLabel?: LocalizedText;
   githubUrl?: string;
   documentationUrl?: string;
   featured?: boolean;
