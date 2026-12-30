@@ -6,7 +6,7 @@ import type { Project } from '../types';
  *  2. この配列に 1 件追加する
  *  3. ja / en の説明を書く
  *  4. 実在する URL のみ設定する（不明なキーは書かない）
- *  5. 必要なら featured: true / hasDetailPage: true
+ *  5. 必要なら featured: true / hasDetailPage: true / intro（トップページの文章での紹介）
  * コンポーネント側の修正は不要。
  *
  * 出典: 各リポジトリの README / CLAUDE.md / 公開中のサポートサイトに加え、
@@ -79,12 +79,76 @@ export const projects: Project[] = [
     categoryLabel: { ja: 'iPhone・Android', en: 'iPhone · Android' },
     featured: true,
     status: 'active',
-    technologies: ['Swift', 'SwiftUI', 'SwiftData', 'Cloudflare Workers'],
+    technologies: ['Swift', 'SwiftUI', 'SwiftData', 'Kotlin', 'Jetpack Compose', 'Cloudflare Workers'],
     platforms: ['iPhone', 'Android'],
-    hasDetailPage: false,
+    hasDetailPage: true,
     description: {
       ja: '釣れた瞬間に1枚撮るだけ。魚種・場所・水深・潮・底質まで記録になる、船釣り・ボート釣りの釣果ログアプリ。衛星画像に船が繰り返し写った場所の「船団マップ」、船宿の釣果をもとにした釣況、AI の振り返り・作戦も使えます。iPhone と Android に対応しています。',
       en: "Maps where boats gather off the US Atlantic, Gulf, and Pacific coasts, from satellite images, not shared pins. See Go or No-go, day by day, on your own wind and seas limits. Log a catch with one photo: species, estimated depth, tide, and water temp fill in for you. For iPhone and Android.",
+    },
+    longDescription: {
+      ja: '船の上で撮った1枚が、魚種・水深・潮・海面水温のそろった釣果の記録になります。航跡も釣行ごとに残るので、どこを通ってどこで釣れたかを地図で見返せます。その地図には等深線・底質・沈船が表示され、過去の衛星画像に船が繰り返し写っていた場所も「船団マップ」として重なります。出かける前には海域ごとの釣況と、日と魚に合わせた作戦を確かめ、帰ってからは AI の振り返りで次に試すことを整理できます。アカウント登録は不要です。基本の機能は無料で、船団マップの正確な位置などは有料の「釣果ログ プラス」で使えます。',
+      en: 'One photo on deck becomes a full catch record, with species, estimated depth, tide and water temperature. Your track is saved with each trip, so you can look back at where you went and where you caught fish. The same map shows depth contours, seafloor type, reefs and wrecks, plus Fleet Map: places where boats appeared repeatedly in past satellite images. Check Outlook and a Game Plan before you leave, then read an AI Review when you’re back. No account needed. The basics are free, and exact Fleet Map positions come with Fleet Chart Plus, an auto-renewing subscription. Not for navigation.',
+    },
+    features: [
+      { ja: '写真1枚で、魚種・水深・潮・海面水温まで記録', en: 'Logs species, estimated depth, tide and water temp from one photo' },
+      { ja: '等深線・底質・沈船を表示する海底の地図', en: 'A map with depth contours, seafloor type, reefs and wrecks' },
+      { ja: '過去の衛星画像に船が繰り返し写った場所を示す「船団マップ」', en: 'Fleet Map: where boats appeared repeatedly in past satellite images' },
+      { ja: '海域ごとの釣況と、日と魚を選んで立てる「作戦」', en: 'Outlook: Go or No-go for each day, on your own wind and seas limits' },
+      { ja: 'AI の振り返りと、自分の記録の統計分析', en: 'Game Plans before a trip, AI Reviews and Statistics after it' },
+      { ja: '海釣図V のバックアップと、GPX ファイルの取り込み', en: 'Imports waypoints and time-stamped tracks from GPX files' },
+    ],
+    intro: {
+      heading: { ja: '釣果ログについて', en: 'About Fleet Chart' },
+      body: {
+        ja: [
+          [
+            '釣果ログは、船釣りやボート釣りをする人のための記録アプリです。釣れた魚を撮ると、写真から魚の種類を見分け、その場所の水深や潮、海面水温もいっしょに残します。手が離せない船の上で文字を打つ必要はなく、違っている所だけあとから直せます。出港のときに釣行を始めておけば、船が通った跡も残ります。画面の写真と機能の一覧は、',
+            { text: '船釣り・ボート釣りのアプリ「釣果ログ」の公式サイト', href: 'https://chokalog.margheritaworks.com/' },
+            'にあります。',
+          ],
+          [
+            '地図には、日本の海の等深線と、砂や岩といった底質、沈船の位置が表示されます。広い海域から狙う場所へ拡大するにつれて等深線が細かくなり、海底の起伏をつかみやすくなります。小さな根の形までは表示されず、航海用の海図の代わりにもなりません。ほかのアプリや魚探に残っている記録も持ち込めます。手順は、',
+            { text: '海釣図V の航跡とマークを釣果ログに移す方法', href: 'https://chokalog.margheritaworks.com/kaichozu/' },
+            'と、',
+            { text: '魚探などの GPX ファイルを取り込む方法', href: 'https://chokalog.margheritaworks.com/gpx/' },
+            'で説明しています。',
+          ],
+          [
+            '船団マップは、過去の衛星画像を調べて、船が繰り返し写っていた場所を地図に示す機能です。分かるのは画像が撮られたときに船がいた場所で、出かける日に船がいることや、魚が釣れることを示すものではありません。無料ではおおよその位置まで、正確な位置と形、月ごとの船の多さは、有料の「釣果ログ プラス」で表示します。',
+          ],
+          [
+            '出かける前には「釣況」で、船宿が公開している釣果を海域ごとにまとめたものと、風や波の見込みを確かめられます。日と魚を選ぶと、本命の時間・水深・仕掛けを示す「作戦」が出ます。帰ってからは、AI が釣行の振り返りの文章を作ります。釣況に対応している海域では、その日の船宿の釣果とも並べて見られます。無料で AI を使える回数には限りがあります。出船の判断は、船宿とご自身でお願いします。',
+          ],
+          [
+            '記録がたまると、潮や時間帯、水深ごとの釣れ方を、自分の釣果から比べられるようになります。数字の意味や、何件くらいで傾向が出るかは、',
+            { text: '釣果ログの分析の見方', href: 'https://chokalog.margheritaworks.com/analysis/' },
+            'にまとめました。料金、機種変更、電波の届かない場所での使い方は、',
+            { text: '釣果ログのよくある質問', href: 'https://chokalog.margheritaworks.com/faq/' },
+            'をご覧ください。',
+          ],
+        ],
+        en: [
+          [
+            'Fleet Chart is a fishing log for people who fish from boats. Take a picture of your catch and the app suggests the species, then adds the estimated depth, tide and water temperature. You can correct anything that looks off. Start a trip as you leave the dock and your track is saved along with the day’s catches. For screenshots and the full feature list, visit the ',
+            { text: 'Fleet Chart boat fishing app website', href: 'https://chokalog.margheritaworks.com/en/' },
+            '.',
+          ],
+          [
+            'The map is about what’s under the boat: depth contours, seafloor type, reefs, wrecks and obstructions along the U.S. coast. Contours get finer as you zoom in. It’s not for navigation. If you already keep waypoints on a fish finder or in another app that exports GPX, see ',
+            { text: 'how to import GPX waypoints and tracks into Fleet Chart', href: 'https://chokalog.margheritaworks.com/en/gpx/' },
+            '.',
+          ],
+          [
+            'Fleet Map is made from past satellite images. It marks places where boats appeared again and again, and none of them were submitted by users. It shows where boats were when the images were taken, not where they’ll be on the day you go or what they caught. Approximate areas are free. Exact positions and monthly boat activity come with Fleet Chart Plus, an auto-renewing subscription.',
+          ],
+          [
+            'Before a trip, Outlook compares each day’s forecast with the wind and seas limits you set and shows Go or No-go, along with tides and any NWS marine alerts in effect. The decision to go out is always yours. Pick a day and a fish, and a Game Plan shows the prime window, with depth range, rig and bait where available. Back home, an AI Review looks at the day next to your past trips. The number of free AI uses is limited. Pricing, backups and what gets sent to the AI are covered in the ',
+            { text: 'Fleet Chart FAQ', href: 'https://chokalog.margheritaworks.com/en/faq/' },
+            '.',
+          ],
+        ],
+      },
     },
     appStoreUrl: 'https://apps.apple.com/us/app/id6808027589',
     appStoreUrlByLang: { ja: 'https://apps.apple.com/jp/app/id6808027589' },

@@ -23,7 +23,7 @@ export default function ProjectDetail() {
         '@type': 'SoftwareApplication',
         name: project.name[lang],
         description: (project.longDescription ?? project.description)[lang],
-        url: project.appStoreUrl ?? project.websiteUrl ?? absoluteUrl(path('projects/' + project.id)),
+        url: project.appStoreUrlByLang?.[lang] ?? project.appStoreUrl ?? project.websiteUrl ?? absoluteUrl(path('projects/' + project.id)),
         image: (() => {
           const shot = project.screenshotsByLang?.[lang]?.[0] ?? project.screenshots?.[0];
           return shot ? absoluteUrl(shot) : undefined;
@@ -59,7 +59,7 @@ export default function ProjectDetail() {
           <Link className="detail__back" to={path()}>
             <span aria-hidden="true">←</span> {t.links.back}
           </Link>
-          <span className="fcard__cat">{project.category}</span>
+          <span className="fcard__cat">{project.categoryLabel?.[lang] ?? project.category}</span>
           <h1 className="detail__name">{project.name[lang]}</h1>
           <p className="detail__lead">{project.description[lang]}</p>
           <ProjectLinks project={project} />

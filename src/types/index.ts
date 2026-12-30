@@ -6,6 +6,15 @@ export type Category = 'iOS' | 'Web' | 'Website' | 'Tool' | 'Other';
 
 export type Status = 'active' | 'coming-soon' | 'archived';
 
+/** 文の途中に普通のリンクを入れられる段落 */
+export type RichText = (string | { text: string; href: string })[];
+
+/** トップページに出す、プロジェクトの文章での紹介 */
+export interface ProjectIntro {
+  heading: LocalizedText;
+  body: Record<Lang, RichText[]>;
+}
+
 export interface Project {
   id: string;
   /** 英語名が別途存在しない製品は、ja/en に同じ文字列を入れる（製品名を勝手に翻訳しない） */
@@ -15,6 +24,8 @@ export interface Project {
   categoryLabel?: LocalizedText;
   description: LocalizedText;
   longDescription?: LocalizedText;
+  /** 書いたプロジェクトだけ、トップページの「主なプロダクト」の下に文章で紹介する */
+  intro?: ProjectIntro;
   features?: LocalizedText[];
   platforms?: string[];
   technologies?: string[];
